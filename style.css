@@ -28,6 +28,22 @@ html{scroll-behavior:smooth}
 .header.scrolled{
   background:#020617;
 }
+/* AUTH BUTTONS */
+.auth a{
+  margin-left:20px;
+  color:#38bdf8;
+  text-decoration:none;
+}
+/* HIDE MENU ON DESKTOP */
+.menu{
+  display:none;
+}
+
+/* SHOW ONLY LOGIN SIGNUP */
+.auth{
+  display:flex;
+}
+
 
 .nav{
   display:flex;
@@ -45,24 +61,35 @@ html{scroll-behavior:smooth}
   color:#38bdf8;
 }
 
-/* HERO */
 .hero{
   height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
-  background:radial-gradient(circle at top,#0f172a,#020617);
+
+  background:
+    linear-gradient(rgba(2,6,23,0.7), rgba(2,6,23,0.9)),
+    url('https://images.unsplash.com/photo-1551434678-e076c223a692');
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
 }
 
 .hero h1{
-  font-size:56px;
+  font-size:60px;
   font-weight:800;
+  color:white;
 }
 
 .hero p{
+  color:#cbd5f5;
   margin-top:10px;
-  color:#94a3b8;
 }
 
 .buttons{
@@ -148,7 +175,6 @@ html{scroll-behavior:smooth}
   font-size:15px;
   color:#cbd5f5;
 }
-
 .about img{
   width:100%;
   border-radius:15px;
@@ -188,7 +214,6 @@ html{scroll-behavior:smooth}
   color:#cbd5f5;
   font-size:14px;
 }
-
 /* CONTACT */
 .contact{
   padding:120px 0;
@@ -210,19 +235,6 @@ footer{
   padding:20px;
   background:#020617;
 }
-
-/* ANIMATION */
-.card,.about-text,.contact-box{
-  opacity:0;
-  transform:translateY(40px);
-  transition:0.6s;
-}
-
-.show{
-  opacity:1;
-  transform:translateY(0);
-}
-
 /* RESPONSIVE */
 @media(max-width:768px){
   .hero h1{font-size:32px}
@@ -232,4 +244,147 @@ footer{
   flex-direction:column;
   align-items:center;
 }
+}
+/* MENU TOGGLE */
+.menu-toggle{
+  display:block;   
+  font-size:28px;
+  cursor:pointer;
+  color:white;
+}
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 20px;
+}
+.left-group{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.auth{
+  display:flex;
+  gap:15px;
+}
+.menu.active{
+  display:flex;
+  flex-direction:column;
+
+  position:absolute;
+  top:60px;            /* directly below navbar */
+  left:0;              /* align with ☰ */
+
+  width:220px;         /* bigger width */
+  padding:20px;
+
+  background:#020617;
+  border-radius:12px;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+.left-group{
+  position:relative;   /* makes menu open under icon */
+}
+.menu a{
+  font-size:18px;
+  padding:10px 5px;
+  color:#cbd5f5;
+}
+@media(max-width:768px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .menu{
+    display:none;
+    position:absolute;
+    top:70px;
+    right:20px;
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+    flex-direction:column;
+  }
+
+  .menu.active{
+    display:flex;
+  }
+
+  /* HIDE LOGIN SIGNUP IN MOBILE (optional) */
+  .auth{
+    display:none;
+  }
+}
+/* FULL SCREEN MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  background:#020617;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+.left-group a{
+  color:#38bdf8;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.modal-content{
+  width:100%;
+  max-width:400px;
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.modal input{
+  padding:12px;
+  border:none;
+  border-radius:5px;
+}
+
+#closeModal{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:25px;
+  cursor:pointer;
+}
+/* FORM DESIGN */
+.form-box{
+  width:100%;
+  max-width:450px;
+  margin:auto;
+  text-align:center;
+}
+
+.form-box h1{
+  font-size:40px;
+  margin-bottom:25px;
+}
+
+/* INPUT FIELDS */
+.form-box input{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:8px;
+  border:none;
+  font-size:16px;
+}
+
+/* BUTTON CENTER */
+.form-btn{
+  display:block;
+  margin:20px auto 0;
+  width:60%;
+  text-align:center;
 }
