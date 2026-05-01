@@ -1,3 +1,7 @@
+
+html{
+  scroll-behavior:smooth;
+}
 *{
   margin:0;
   padding:0;
@@ -43,12 +47,14 @@ nav a{
 /* HERO */
 .hero{
   height:100vh;
-  position:relative;
+  background:linear-gradient(135deg,#0f172a,#1e293b),
+  url('https://images.unsplash.com/photo-1551434678-e076c223a692');
+  background-size:cover;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:url('https://images.unsplash.com/photo-1551434678-e076c223a692');
-  background-size:cover;
+  text-align:center;
+  color:white;
 }
 
 .hero-overlay{
@@ -78,20 +84,19 @@ nav a{
 /* BUTTONS */
 .btn{
   padding:12px 25px;
-  border:none;
-  border-radius:5px;
-  cursor:pointer;
-  margin:5px;
+  border-radius:30px;
+  text-decoration:none;
+  display:inline-block;
   transition:0.3s;
 }
 
 .primary{
-  background:#00a8e8;
+  background:var(--accent);
   color:white;
 }
 
 .primary:hover{
-  background:#007bb5;
+  transform:translateY(-3px);
 }
 
 .outline{
@@ -116,24 +121,16 @@ nav a{
   font-size:32px;
 }
 
-.cards{
-  display:flex;
-  gap:25px;
-  justify-content:center;
-}
-
 .card{
   padding:30px;
-  width:300px;
-  border-radius:12px;
+  border-radius:15px;
   background:white;
-  box-shadow:0 10px 25px rgba(0,0,0,0.1);
-  transition:0.4s;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  transition:0.3s;
 }
 
 .card:hover{
   transform:translateY(-10px);
-  box-shadow:0 15px 35px rgba(0,0,0,0.2);
 }
 
 /* ABOUT */
@@ -196,4 +193,9 @@ footer{
     flex-direction:column;
   }
 
+}
+:root{
+  --primary:#0f172a;
+  --secondary:#1e293b;
+  --accent:#38bdf8;
 }
